@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengelolaan Sampah Sekolah YCAP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-image: url('https://tigerbox.ch/wp-content/uploads/2025/09/Child_Aid_Own_008.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            50% { opacity: 1; }
+            100% { opacity: 0; pointer-events: none; }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        .splash-screen {
+            animation: fadeOut 2s ease-in-out forwards;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .circle-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #166534;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50px;
+        }
+        .leaderboard-container {
+            background: linear-gradient(180deg, #fef3c7 0%, #fbbf24 100%);
+            border: 4px solid #b45309;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .medal-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="font-sans p-4 md:p-8">
+
+    <div id="splash" class="fixed inset-0 z-50 splash-screen bg-white">
+        <div class="circle-text">CHILD AID PAPUA SCHOOL🎓🏫🎒🙂</div>
+        <img src="https://www.dbs.com/spark/index/id_id/site/assets/images/repository/articles/tips-daur-ulang-sampah-kemasan-online-3.gif" alt="Logo YCAP" class="max-w-[80%] max-h-[60%] object-contain rounded-full border-4 border-green-700">
+    </div>
+
+    <div class="max-w-4xl mx-auto bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-6">
+        <div class="mb-6 pb-4 border-b border-gray-300 float-animation">
+            <h1 class="text-2xl md:text-3xl font-bold text-green-700 text-center">Pengelolaan Sampah Sekolah YCAP</h1>
+        </div>
+        
+        <div class="flex flex-wrap gap-2 mb-6 justify-center">
+            <button onclick="showTab('setoran')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition">Setoran Baru</button>
+            <button onclick="showTab('leaderboard')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition">Leaderboard</button>
+            <button onclick="showTab('grafik')" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition">Statistik Pengelolaan Sampah</button>
+        </div>
+
+        <div id="setoran" class="tab-content">
+            <h2 class="text-xl font-semibold mb-4">Catatan Setoran Sampah</h2>
+            <form id="formSampah" class="grid gap-4">
+                <select id="namaSiswa" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" required>
+                    <option value="">-- Pilih Nama Siswa --</option>
+                </select>
+                <select id="kelasSiswa" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" required>
+                    <option value="">-- Pilih Kelas --</option>
+                    <option value="VII">VII</option>
+                    <option value="VIII">VIII</option>
+                    <option value="IX">IX</option>
+                    <option value="X">X</option>
+                    <option value="XI">XI</option>
+                    <option value="XII">XII</option>
+                </select>
+                <select id="lokasi" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" required>
+                    <option value="">-- Pilih Lokasi Pengumpulan --</option>
+                    <option value="Kampung Sawinggrai">Kampung Sawinggrai</option>
+                    <option value="Area Sekolah">Area Sekolah</option>
+                    <option value="Pantai">Pantai</option>
+                    <option value="Pulau">Pulau</option>
+                    <option value="Jembatan Sekolah">Jembatan Sekolah</option>
+                </select>
+                <select id="jenisSampah" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                    <optgroup label="1. Kelompok Kertas & Karton">
+                        <option value="Kardus">Kardus</option>
+                        <option value="KartonDupleks">Karton Dupleks</option>
+                        <option value="TetraPak">Tetra Pak</option>
+                        <option value="KertasCampuran">Kertas Campuran</option>
+                    </optgroup>
+                    <optgroup label="2. Kelompok Sampah Plastik">
+                        <option value="PlastikPET">Plastik PET</option>
+                        <option value="PlastikPP">Plastik PP</option>
+                        <option value="PlastikHDPE">Plastik HDPE</option>
+                        <option value="PlastikFleksibel">Plastik Fleksibel</option>
+                    </optgroup>
+                    <optgroup label="3. Kelompok Kaca & Beling">
+                        <option value="KacaBening">Kaca Bening</option>
+                        <option value="KacaBerwarna">Kaca Berwarna</option>
+                    </optgroup>
+                    <optgroup label="4. Kelompok Logam & Kaleng">
+                        <option value="Aluminium">Aluminium</option>
+                        <option value="BesiSeng">Besi & Seng</option>
+                    </optgroup>
+                </select>
+                <select id="berat" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" required>
+                    <option value="">-- Pilih Berat (kg) --</option>
+                    <option value="1">1 kg (5 Poin)</option>
+                    <option value="2">2 kg (10 Poin)</option>
+                    <option value="3">3 kg (15 Poin)</option>
+                    <option value="4">4 kg (20 Poin)</option>
+                    <option value="5">5 kg (25 Poin)</option>
+                    <option value="6">6 kg (30 Poin)</option>
+                    <option value="7">7 kg (35 Poin)</option>
+                    <option value="8">8 kg (40 Poin)</option>
+                    <option value="9">9 kg (45 Poin)</option>
+                    <option value="10">10 kg (50 Poin)</option>
+                </select>
+                <button type="submit" class="w-full bg-green-700 hover:bg-green-800 text-white p-3 rounded-lg font-bold transition">Simpan Setoran</button>
+            </form>
+        </div>
+
+        <div id="leaderboard" class="tab-content hidden">
+            <div class="leaderboard-container p-6 mb-6">
+                <div class="flex justify-between items-center mb-6 border-b-2 border-yellow-700 pb-2">
+                    <h2 class="text-2xl font-black text-yellow-900 tracking-wider uppercase italic">Papan Peringkat</h2>
+                    <div class="flex gap-2">
+                        <button onclick="downloadCSV()" class="bg-yellow-700 text-white px-3 py-1 rounded-full text-xs font-bold hover:bg-yellow-800">CSV</button>
+                        <button onclick="resetData()" class="bg-red-700 text-white px-3 py-1 rounded-full text-xs font-bold hover:bg-red-800">RESET</button>
+                    </div>
+                </div>
+                <div id="tabelLeaderboard" class="overflow-x-auto text-yellow-950"></div>
+            </div>
+        </div>
+
+        <div id="grafik" class="tab-content hidden">
+            <h2 class="text-xl font-semibold mb-4 text-center">Statistik Pengelolaan Sampah</h2>
+            <div class="max-w-2xl mx-auto">
+                <canvas id="myChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const rawNama = ["Audea Tauye Arwakon", "Cristo Antoni Nataniel Burdam", "David Rezakia Mambrasar", "Delyla Danarty Wulandari Awom", "Elizabeth Petronella Arwakon", "Febrian Alpius Manuk", "Hugo Israel Sanadi", "Kondrat Marfel Mambrasar", "Louis Candra Amunaw", "Mariyane Mambraku", "Mutiara Ayorbaba", "Naindes Alberto Sauyai", "Rode Adelfia Ayello", "Uziel Eddom Mambraku", "Yuyun Masita Rudisman", "Aris Darmawan Dimara", "Charles Kabes", "Diktri Florensya Kornelia Umpain", "Donal Penyel Gaman", "Febi Katrince Sauyai", "Hengky Mayor", "Lohini Arwakon", "Mahli Mira Sauyai", "Mariantina Papuani Waropen", "Markus Fan Dyke Hara", "Vibrio Dimara", "Yucha Fanechya Buradam", "Atin Cornelia Bonsapia", "Bram Hendrik Sauyai", "Elkanus Ambafen", "Fanita Mince Burdam", "Frans Alex Werinussa", "Markus Yowel Dimara", "Marsya Melinda Werrinussa", "Neta Dlofia Mambrasar", "Sarinande Amelia Abaire", "Aksamina Merry Mambrasar", "Alvaro Felix Esau Dimara", "Ferosa Laura Making", "Gerson Wawiyai", "Jeni Aprince Mamarodi", "Ledrik Otniel Mamarodi", "Marco Geboy Mayor", "Nicodemus Mambrasar", "Pascalyta Olivira R. Kambu", "Shonia Dimara", "Yulanda Ester Mesly Mambrasar", "Febri Dimara", "Herlina Marlince Dimara", "Leberina Mambrasar", "M. Husni Rafi Faisal Tanjung", "Melvin Salmon Kalami", "Yeskia Riko Mambrasar", "Yudris Enjel Levina Mundo", "Aingel Margaretha Siori", "Enjel Gloria Putri Dimara", "Inggrid Sintike Kaloli", "Nataniel Simon Dimara", "Neda Aminah Rudisman", "Yoses Vence Siori"];
+        
+        const selectNama = document.getElementById('namaSiswa');
+        const goldMedalUrl = "https://img.magnific.com/vektor-premium/ilustrasi-vektor-terisolasi-medali-emas-mengkilap-peringkat-1_34480-567.jpg";
+        const silverMedalUrl = "https://st4.depositphotos.com/36844638/38150/v/450/depositphotos_381502242-stock-illustration-ranking-medal-icon-illustration-2nd.jpg";
+        const bronzeMedalUrl = "https://www.shutterstock.com/image-vector/gold-badge-featuring-number-three-260nw-2774688491.jpg";
+        
+        rawNama.forEach((nama, index) => {
+            const opt = document.createElement('option');
+            opt.value = nama; 
+            opt.innerHTML = `${index + 1}. ${nama}`;
+            selectNama.appendChild(opt);
+        });
+
+        let databaseSiswa = JSON.parse(localStorage.getItem('ycapData')) || [];
+        rawNama.forEach(nama => {
+            if (!databaseSiswa.find(s => s.nama === nama)) {
+                databaseSiswa.push({ nama: nama, poin: 0 });
+            }
+        });
+        localStorage.setItem('ycapData', JSON.stringify(databaseSiswa));
+        updateUI();
+
+        function showTab(id) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        document.getElementById('formSampah').onsubmit = function(e) {
+            e.preventDefault();
+            const namaInput = document.getElementById('namaSiswa').value;
+            const poinBaru = parseInt(document.getElementById('berat').value) * 5;
+            
+            const index = databaseSiswa.findIndex(s => s.nama === namaInput);
+            if (index !== -1) {
+                databaseSiswa[index].poin += poinBaru;
+            }
+            
+            localStorage.setItem('ycapData', JSON.stringify(databaseSiswa));
+            updateUI();
+            
+            // Reset form
+            document.getElementById('formSampah').reset();
+            
+            alert("Setoran berhasil ditambahkan!");
+        };
+
+        function resetData() {
+            if (confirm("Apakah Anda yakin ingin menghapus semua data secara permanen?")) {
+                databaseSiswa = rawNama.map(n => ({ nama: n, poin: 0 }));
+                localStorage.setItem('ycapData', JSON.stringify(databaseSiswa));
+                updateUI();
+            }
+        }
+
+        function downloadCSV() {
+            let csv = "Nama,Total Poin,Rank\n";
+            databaseSiswa.sort((a, b) => b.poin - a.poin).forEach(s => {
+                csv += `${s.nama},${s.poin},${getRank(s.poin)}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'data_sampah_ycap.csv';
+            a.click();
+        }
+
+        function getRank(poin) {
+            if (poin < 100) return "Pionir";
+            if (poin < 350) return "Idaman";
+            return "Legenda";
+        }
+
+        function updateUI() {
+            let html = `<table class="w-full text-center border-separate border-spacing-y-2">
+                <tr class="text-yellow-950 font-bold">
+                    <th class="p-2 border-b-2 border-yellow-700">Rank</th><th class="p-2 border-b-2 border-yellow-700">Nama</th><th class="p-2 border-b-2 border-yellow-700">Poin</th>
+                </tr>`;
+            
+            databaseSiswa.sort((a, b) => b.poin - a.poin).forEach((s, idx) => {
+                let displayRank = (idx + 1);
+                if (idx === 0) displayRank = `<img src="${goldMedalUrl}" class="medal-img" alt="Medal Emas">`;
+                else if (idx === 1) displayRank = `<img src="${silverMedalUrl}" class="medal-img" alt="Medal Perak">`;
+                else if (idx === 2) displayRank = `<img src="${bronzeMedalUrl}" class="medal-img" alt="Medal Perunggu">`;
+                
+                html += `<tr class="bg-yellow-100 rounded-lg shadow-inner">
+                        <td class="p-3 font-bold flex justify-center items-center">${displayRank}</td>
+                        <td class="p-3 font-semibold">${s.nama}</td>
+                        <td class="p-3 font-black text-lg">${s.poin}</td>
+                    </tr>`;
+            });
+            html += `</table>`;
+            document.getElementById('tabelLeaderboard').innerHTML = html;
+        }
+
+        const ctx = document.getElementById('myChart').getContext('2d');
+        new Chart(ctx, { 
+            type: 'bar', 
+            data: { 
+                labels: ['Kertas/Karton', 'Plastik', 'Kaca', 'Logam'], 
+                datasets: [{ 
+                    label: 'Persentase (%)', 
+                    data: [35, 40, 10, 15], 
+                    backgroundColor: '#166534',
+                    borderRadius: 4
+                }] 
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { beginAtZero: true, max: 100 }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
